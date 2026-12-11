@@ -1,0 +1,6 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #FFF0C8; color: #211E1B; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+:focus-visible { outline: 3px solid #BC3328; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

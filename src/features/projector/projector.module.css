@@ -1,0 +1,48 @@
+.screen { max-width: 1920px; padding: 24px 40px 40px; color: #211E1B; background: #FFF0C8; min-height: 100vh; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 20px; border-bottom: 3px solid #211E1B; }
+.header a { font-size: 30px; font-weight: 900; text-decoration: none; letter-spacing: -1px; }
+.header a span { color: #BC3328; }
+.header p { margin: 0; font-weight: 700; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; margin-top: 24px; }
+.play { min-width: 0; }
+.phaseRow { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eyebrow { font-weight: 800; text-transform: uppercase; font-size: 16px; letter-spacing: 1px; }
+.clock { font-size: 64px; font-weight: 900; font-variant-numeric: tabular-nums; background: #211E1B; color: #FFD15B; padding: 0 20px; min-width: 120px; text-align: center; border: 3px solid #211E1B; }
+.screen h1 { font-size: clamp(38px, 4vw, 72px); line-height: 1.05; letter-spacing: -2px; margin: 16px 0; overflow-wrap: anywhere; }
+.connection { min-height: 26px; margin: 0 0 12px; font-weight: 700; font-size: 18px; }
+.prompt { font-size: clamp(26px, 2.4vw, 44px); line-height: 1.2; margin: 12px 0; letter-spacing: 0; }
+.help { font-size: 20px; line-height: 1.4; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.option { padding: 20px; border: 3px solid #211E1B; box-shadow: 4px 4px 0 #211E1B; background: #FFD15B; }
+.option h3 { font-size: 24px; margin: 0 0 16px; overflow-wrap: anywhere; }
+.option p { font-size: 18px; margin: 8px 0; }
+.option strong { font-size: 36px; font-variant-numeric: tabular-nums; }
+.join { position: sticky; top: 20px; align-self: start; text-align: center; background: #211E1B; color: #FFF0C8; padding: 24px 16px; }
+.join h2 { font-size: 28px; letter-spacing: 0; }
+.join p { font-size: 18px; line-height: 1.5; }
+.qr { width: 256px; height: 256px; background: white; color: #211E1B; display: grid; place-items: center; margin: 20px auto; }
+.qr img { display: block; width: 256px; height: 256px; }
+.header a { color: inherit; }
+/* Explicit colors: browser-default link blue is unreadable on the dark panel. */
+.joinUrl { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; display: block; color: #FFD15B; }
+.screen a:focus-visible { outline: 4px solid #BC3328; outline-offset: 4px; }
+.join a:focus-visible { outline-color: #FFD15B; }
+.welcome { display: flex; gap: 24px; align-items: center; }
+.welcome > p { font-size: clamp(24px, 2.5vw, 40px); line-height: 1.5; }
+.host { width: 256px; height: 256px; flex-shrink: 0; }
+.host img { width: 256px; height: 256px; image-rendering: pixelated; object-fit: contain; }
+.ranking { margin-top: 28px; }
+.ranking h2 { font-size: 28px; letter-spacing: 0; }
+.ranking ol { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ranking li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 20px; padding: 12px; border-bottom: 2px solid #211E1B; overflow-wrap: anywhere; }
+.ranking small { display: block; font-size: 14px; }
+.rank { font-weight: 900; }
+.crown { background: #677827; color: #FFF0C8; margin-top: 24px; padding: 20px; }
+.crown > strong { font-size: 32px; overflow-wrap: anywhere; }
+.crown p { font-size: 20px; }
+@media (max-width: 1000px) { .screen { padding: 20px; } .layout { grid-template-columns: minmax(0,1fr) 280px; gap: 20px; } .join { padding: 20px 10px; } .welcome { gap: 8px; } .host, .host img { width: 128px; height: 128px; } }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } .header { align-items: start; flex-direction: column; gap: 8px; } .header p { font-size: 14px; } .clock { font-size: 48px; min-width: 90px; } .options { grid-template-columns: 1fr; } .join { max-width: 400px; width: 100%; justify-self: center; } .screen h1 { font-size: 36px; } }
+
+.narration { display: flex; align-items: center; gap: 24px; margin-top: 24px; }
+.narration p { font-size: clamp(24px, 2.2vw, 36px); font-weight: 700; line-height: 1.4; }
+@media (max-width: 700px) { .join { position: static; } .narration { gap: 8px; } }

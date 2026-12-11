@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es-SV">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pupusa Royale · Prueba de sonido</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.45;
+      }
+      button {
+        font: inherit;
+        padding: 0.6rem 1rem;
+        margin: 0.2rem 0.2rem 0.2rem 0;
+        border-radius: 0.5rem;
+        border: 1px solid currentColor;
+        background: transparent;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: #f2b134;
+        color: #1d1300;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      fieldset {
+        border: 1px solid #8886;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.25rem 1rem;
+        margin: 0;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pupusa Royale · Prueba de sonido</h1>
+    <p>La música y los efectos arrancan solo cuando vos lo pedís. Todo el juego se entiende igual sin sonido.</p>
+
+    <fieldset>
+      <legend>Sonido</legend>
+      <button id="sound" type="button" aria-pressed="false">Activá el sonido</button>
+      <button id="music" type="button" aria-pressed="false" disabled>Poné la música</button>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset id="cues" disabled>
+      <legend>Efectos del juego</legend>
+      <button type="button" data-cue="open">Nueva ronda</button>
+      <button type="button" data-cue="choice">Elección confirmada</button>
+      <button type="button" data-cue="tick">Cuenta regresiva</button>
+      <button type="button" data-cue="reveal">Revelación</button>
+      <button type="button" data-cue="win">Ganaste pisto</button>
+      <button type="button" data-cue="even">Sin ganancia</button>
+      <button type="button" data-cue="finish">Fin de la partida</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Estado para pruebas</legend>
+      <dl>
+        <dt>Sonido</dt>
+        <dd id="m-status">—</dd>
+        <dt>Música</dt>
+        <dd id="m-music">—</dd>
+        <dt>Audio del navegador</dt>
+        <dd id="m-context">—</dd>
+        <dt>Voces activas</dt>
+        <dd id="m-voices">0</dd>
+        <dt>Vueltas del loop</dt>
+        <dd id="m-loops">0</dd>
+        <dt>Reinicios por pausa</dt>
+        <dd id="m-restarts">0</dd>
+      </dl>
+    </fieldset>
+
+    <p><a href="./pupusa-royale.mid" download>Descargá la música en MIDI</a></p>
+
+    <script type="module">
+      import { createGameAudio } from './player.js';
+
+      const audio = createGameAudio({ midiUrl: new URL('./pupusa-royale.mid', import.meta.url).href });
+      const $ = (id) => document.getElementById(id);
+      const soundButton = $('sound');
+      const musicButton = $('music');
+      const cues = $('cues');
+
+      const STATUS = {
+        locked: 'Bloqueado: tocá «Activá el sonido»',
+        ready: 'Activo',
+        muted: 'Silenciado',
+        unavailable: 'Sonido no disponible',
+      };
+      const MUSIC = {
+        idle: 'Sin cargar',
+        loading: 'Cargando música…',
+        ready: 'Lista',
+        failed: 'Música no disponible',
+      };
+      const CONTEXT = {
+        none: 'Sin iniciar',
+        running: 'Sonando',
+        suspended: 'En pausa',
+        interrupted: 'Interrumpido',
+        closed: 'Cerrado',
+      };
+
+      // Demo IDs for this page only; the game supplies real, opaque IDs.
+      let run = 1;
+      let round = 0;
+      let remaining = 3;
+      const ids = () => ({ runId: `prueba-${run}`, roundId: `ronda-${round}` });
+      const send = {
+        open() {
+          round += 1;
+          remaining = 3;
+          audio.handle({ type: 'round-open', ...ids() });
+        },
+        choice: () => audio.handle({ type: 'choice-accepted', ...ids() }),
+        tick() {
+          audio.handle({ type: 'countdown-tick', ...ids(), remaining });
+          remaining = remaining > 1 ? remaining - 1 : 3;
+        },
+        reveal: () => audio.handle({ type: 'reveal', ...ids() }),
+        win: () => audio.handle({ type: 'money-awarded', ...ids(), amountCents: 2500 }),
+        even: () => audio.handle({ type: 'money-awarded', ...ids(), amountCents: 0 }),
+        finish() {
+          audio.handle({ type: 'run-finished', runId: `prueba-${run}` });
+          run += 1;
+          round = 0;
+        },
+      };
+
+      function render() {
+        const d = audio.getDiagnostics();
+        const on = d.status === 'ready';
+        soundButton.textContent = on ? 'Silenciá' : 'Activá el sonido';
+        soundButton.setAttribute('aria-label', on ? 'Silenciá el sonido' : 'Activá el sonido');
+        soundButton.setAttribute('aria-pressed', String(on));
+        soundButton.disabled = d.status === 'unavailable';
+        musicButton.disabled = !on || d.music === 'failed';
+        musicButton.textContent = d.musicRequested ? 'Pausá la música' : 'Poné la música';
+        musicButton.setAttribute('aria-pressed', String(d.musicRequested));
+        cues.disabled = !on;
+        $('notice').textContent =
+          d.status === 'unavailable'
+            ? 'Sonido no disponible en este navegador.'
+            : d.music === 'loading'
+              ? 'Cargando música…'
+              : d.music === 'failed'
+                ? 'Música no disponible; los efectos siguen funcionando.'
+                : '';
+        $('m-status').textContent = STATUS[d.status];
+        $('m-music').textContent = `${MUSIC[d.music]}${d.musicPlaying ? ' · sonando' : ''}`;
+        $('m-context').textContent = CONTEXT[d.contextState] ?? d.contextState;
+        $('m-voices').textContent = String(d.activeVoices);
+        $('m-loops').textContent = String(d.loopCount);
+        $('m-restarts').textContent = String(d.restarts);
+      }
+
+      soundButton.addEventListener('click', () => {
+        // Call straight from the gesture, before any await.
+        if (audio.getStatus() === 'ready') audio.setMuted(true);
+        else void audio.activate();
+        render();
+      });
+      musicButton.addEventListener('click', () => {
+        audio.setMusicPlaying(!audio.getDiagnostics().musicRequested);
+        render();
+      });
+      cues.addEventListener('click', (event) => {
+        const cue = event.target.closest('button')?.dataset.cue;
+        if (cue) send[cue]();
+      });
+      // This page has no game state to refresh: returning to the tab simply leaves
+      // music paused until you press «Poné la música» again.
+      document.addEventListener('visibilitychange', render);
+
+      audio.subscribe(render);
+      setInterval(render, 250);
+      render();
+    </script>
+  </body>
+</html>

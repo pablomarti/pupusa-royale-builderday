@@ -1,0 +1,10 @@
+{
+  "project_id": "pupusa-royale",
+  "auth": {
+    "site_url": "https://pupusa-royale.vercel.app",
+    "enable_anonymous_sign_ins": true,
+    "rate_limit": {
+      "anonymous_users": 300
+    }
+  }
+}

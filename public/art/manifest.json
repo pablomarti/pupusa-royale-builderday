@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "host.neutral": {
+      "src": "/art/host/neutral.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "host.welcoming": {
+      "src": "/art/host/welcoming.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "brand.emblem": {
+      "src": "/art/brand/emblem.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "brand.wordmark": {
+      "src": "/art/brand/wordmark.png",
+      "width": 768,
+      "height": 160,
+      "transparent": true,
+      "pixelated": true
+    },
+    "brand.emblem.16": {
+      "src": "/art/brand/emblem-16.png",
+      "width": 16,
+      "height": 16,
+      "transparent": true,
+      "pixelated": true
+    },
+    "brand.emblem.32": {
+      "src": "/art/brand/emblem-32.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "pixelated": true
+    },
+    "brand.emblem.48": {
+      "src": "/art/brand/emblem-48.png",
+      "width": 48,
+      "height": 48,
+      "transparent": true,
+      "pixelated": true
+    },
+    "host.skeptical": {
+      "src": "/art/host/skeptical.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "host.delighted": {
+      "src": "/art/host/delighted.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "host.sympathetic": {
+      "src": "/art/host/sympathetic.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "avatar.mera-mera": {
+      "src": "/art/avatars/mera-mera.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "avatar.pilas": {
+      "src": "/art/avatars/pilas.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "avatar.tranqui": {
+      "src": "/art/avatars/tranqui.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "avatar.chispa": {
+      "src": "/art/avatars/chispa.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    },
+    "avatar.jefa": {
+      "src": "/art/host/neutral.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "pixelated": true
+    }
+  }
+}
